@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brawl Help</title>
+<meta name="claude:search" content="Brawl Help is a shop page for Brawl Stars services run by @jaypqu: ranked and ladder boosting, matchmaking plans, account listings and payment methods. Dark cinematic design with a moving foggy background, snow toggle and ambient music.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060812;--panel:rgba(20,26,54,.55);--line:rgba(145,165,255,.18);--text:#eef1ff;--mute:#aab2d6;--violet:#8b6bff;--cyan:#6fe0ff;--gold:#ffd36a;--green:#4ee6a0;--head:Unbounded,system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#snow{z-index:1}
+main,footer{position:relative;z-index:2}
+a{color:var(--cyan)}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.2;text-wrap:balance}
+header{position:fixed;top:0;left:0;right:0;z-index:5;padding:env(safe-area-inset-top,0px) 16px 0;background:rgba(7,9,22,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav{max-width:1160px;margin:auto;height:66px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:800 15px var(--head);color:var(--text);text-decoration:none;white-space:nowrap}
+.logo b{display:grid;place-items:center;width:34px;height:34px;font-size:12px;background:linear-gradient(135deg,var(--violet),#2457e6);clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%)}
+#links{display:flex;gap:4px}
+#links a{position:relative;padding:8px 10px;color:var(--mute);text-decoration:none;font-size:13.5px;font-weight:600;transition:.25s}
+#links a::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:linear-gradient(90deg,var(--violet),var(--cyan));transform:scaleX(0);transition:.3s}
+#links a:hover,#links a.on{color:var(--text)}#links a.on::after{transform:scaleX(1)}
+.ico{background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer;transition:.4s}
+#gear:hover{transform:rotate(60deg);border-color:var(--cyan)}
+#burger{display:none}
+section{max-width:1160px;margin:auto;padding:90px 20px}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative}
+h1{font-size:clamp(44px,11vw,132px);font-weight:800;letter-spacing:-.03em;background:linear-gradient(170deg,#fff 35%,#9aa8ff 70%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 35px rgba(110,100,255,.45));animation:rise 1.3s .2s both cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.97);letter-spacing:.06em}}
+.hero p{max-width:560px;font-size:clamp(17px,2.2vw,21px);color:var(--mute);margin:18px 0 34px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.btn{padding:14px 28px;border-radius:12px;font-weight:800;text-decoration:none;color:var(--text);border:1px solid var(--line);background:var(--panel);transition:transform .2s,box-shadow .3s}
+.btn.main{background:linear-gradient(120deg,var(--violet),#2a5cf0);border-color:transparent}
+.btn:hover{box-shadow:0 0 30px rgba(130,110,255,.55)}
+.down{position:absolute;bottom:28px;left:20px;width:22px;height:36px;border:2px solid var(--line);border-radius:12px}
+.down::after{content:"";position:absolute;left:7px;top:6px;width:4px;height:8px;border-radius:4px;background:var(--cyan);animation:dn 1.8s infinite}
+@keyframes dn{to{transform:translateY(14px);opacity:0}}
+h2{font-size:clamp(30px,5vw,54px);font-weight:800;margin-bottom:12px}
+h3{font-size:clamp(21px,3vw,30px);margin:48px 0 18px}
+.lead{font-size:clamp(17px,2.2vw,22px);color:var(--mute);max-width:700px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:stretch}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,10,.35);transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-5px);border-color:rgba(111,224,255,.5);box-shadow:0 20px 55px rgba(70,80,255,.28)}
+.card h3{margin:0 0 12px;font-size:20px}
+.offer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.offer span{font-weight:600}.offer b,.price{font-family:var(--head);color:var(--gold)}
+.offer small{width:100%;color:var(--mute)}
+.ranked{border-top:3px solid var(--violet)}.ladder{border-top:3px solid var(--cyan)}
+.note{margin-top:14px;font-weight:600}
+.story{margin-top:28px;max-width:780px}.story p+p{margin-top:12px}.story h4{font-size:19px;margin-bottom:14px}
+.price{font-size:23px;margin:14px 0}
+.plan{display:flex;flex-direction:column;position:relative}
+.plan .price{font-size:26px}.plan p{color:var(--mute)}
+.pro{border:2px solid var(--violet);background:linear-gradient(170deg,rgba(105,75,230,.4),var(--panel));box-shadow:0 0 45px rgba(139,107,255,.35)}
+.max{border:2px solid var(--gold);background:linear-gradient(170deg,rgba(190,140,40,.28),var(--panel))}
+.tag{position:absolute;top:-13px;left:22px;background:var(--violet);border-radius:20px;padding:2px 14px;font-weight:800;font-size:13px}
+.acc{display:flex;flex-direction:column}.acc ul{padding-left:18px;color:var(--mute)}.acc .price{margin-top:auto;padding-top:18px}
+.num{color:var(--mute);font-size:13px;margin-bottom:6px}
+.st{align-self:flex-start;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--green)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.soon{border-style:dashed;background:rgba(16,18,32,.6)}.soon .st{color:#ffa95c}.soon .st::before{animation:none}.soon .price{opacity:.65}
+.pay i{font-style:normal;font-size:34px}
+.contact{margin-top:36px;text-align:center}.contact .btn{display:inline-block;margin-top:14px}
+footer{text-align:center;padding:30px 20px;color:var(--mute);font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}.card.rv.in:hover{transform:translateY(-5px)}
+dialog{margin:auto;width:min(92vw,380px);color:var(--text);background:rgba(15,20,44,.93);border:1px solid var(--line);border-radius:20px;padding:24px}
+dialog[open]{animation:rise .35s}dialog::backdrop{background:rgba(3,4,12,.55)}
+dialog label{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);gap:16px}
+input[type=checkbox]{appearance:none;flex:none;width:46px;height:26px;border-radius:20px;background:#2b3157;position:relative;cursor:pointer;transition:.3s}
+input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s}
+input:checked[type=checkbox]{background:var(--violet)}input:checked[type=checkbox]::after{left:23px}
+input[type=range]{width:55%;accent-color:var(--violet)}
+#loader{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-items:center;font:800 20px var(--head);transition:opacity .6s,visibility .6s;animation:bye 0s 4s forwards}
+@keyframes bye{to{visibility:hidden}}#loader.done{opacity:0;visibility:hidden}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:900px){#burger{display:block}#links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;padding:10px 16px;background:rgba(7,9,22,.97)}#links.open{display:flex}}
+@media(max-width:400px){.logo span{font-size:13px}}
+.calm *,.calm *::before,.calm *::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.calm{scroll-behavior:auto}
+</style>
+</head>
+<body>
+<div id="loader">Brawl Help</div>
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="snow" aria-hidden="true"></canvas>
+<header><nav>
+<a class="logo" href="#home"><b>BH</b><span>Brawl Help</span></a>
+<div id="links"><a href="#home">Home</a><a href="#boosting">Boosting</a><a href="#matchmaking">Matchmaking Messing</a><a href="#accounts">Account Sell</a><a href="#payments">Payments &amp; Support</a></div>
+<button class="ico" id="gear" aria-label="Settings">⚙</button>
+<button class="ico" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</nav></header>
+<main>
+<section id="home" class="hero">
+<h1>BRAWL<br>HELP</h1>
+<p>The best and cheapest Brawl Stars essentials shop, brought to you by @jaypqu.</p>
+<div class="row"><a class="btn main" href="#boosting">Explore Services</a><a class="btn" href="#payments">Contact Us</a></div>
+<span class="down" aria-hidden="true"></span>
+</section>
+
+<section id="boosting">
+<h2>BOOSTING</h2>
+<p class="lead">Cheapest, Fastest and Most Reliable Boost Out There.</p>
+<div class="grid two">
+<div class="card ranked rv"><h3>Ranked Boost</h3><div id="ranked"></div><p class="note">For better prices, check <a href="https://t.me/jaypqu" target="_blank" rel="noopener">Discounts</a>!</p></div>
+<div class="card ladder rv"><h3>Ladder Boost</h3><div id="ladder"></div><p class="note">For better prices, check <a href="https://t.me/jaypqu" target="_blank" rel="noopener">Discounts</a>!</p></div>
+</div>
+</section>
+
+<section id="matchmaking">
+<h2>MMR MESSING</h2>
+<p class="lead">Mess your matchmaking and get weak opponents up to Prestige 4 🔥</p>
+<div class="card story rv">
+<h4>Description</h4>
+<p>The method works for ANY brawler and ANY account (200,000 total 🏆 or 2,000 total 🏆 — the method works the same).</p>
+<p>The method does NOT require a strong PC or a PC at all.</p>
+<p>Set up in less than 3 minutes by buying the tutorial pack that fits you the best.</p>
+<p>With this method, you can push 3,000 🏆 or above and climb the World Tops (Global Leaderboards 🌍) or simply flex your Prestiges 😎.</p>
+</div>
+<h3>TEST GAMES</h3>
+<p class="lead">In-action games to see the matchmaking method for yourself in real time.</p>
+<div class="grid" style="margin-top:20px">
+<div class="card rv"><div class="offer"><span>Showdown match</span><b>150 ⭐️</b></div><div class="offer"><span>2 games</span><b>200 ⭐️</b></div></div>
+<div class="card rv"><div class="offer"><span>3v3 match</span><b>100 ⭐️</b></div><div class="offer"><span>2 games</span><b>150 ⭐️</b></div></div>
+</div>
+<h2 style="margin:70px 0 34px">Pick the plan that fits you the most!</h2>
+<div class="grid">
+<article class="card plan rv"><h3>Standard ⚙️ Version</h3><div class="price">10€ or 600 ⭐️</div><p>Get a detailed description of how the method works and how you can get matchmaking messed up with weak opponents, allowing for fast and easy prestiges.</p></article>
+<article class="card plan pro rv"><span class="tag">Recommended</span><h3>Premium 💎 / Personal Version</h3><div class="price">15€ or 1,000 ⭐️</div><p>Get everything in the Standard version, plus tips and tricks on how to make matchmaking even worse, help from me or my team on your first Prestige 3 pushes, and access to my private channel where I post updates for the method or new and easier/more advanced methods with no extra fee.</p></article>
+<article class="card plan max rv"><h3>Complete Deluxe 👑 Version</h3><div class="price">30€ or 2,000 ⭐️</div><p>Get everything in the Personal/Premium version, plus a 50% discount on ALL BOOSTS (Ladder and Ranked), and personal assistance getting you a PRESTIGE 4.</p></article>
+</div>
+</section>
+
+<section id="accounts">
+<h2>ACCOUNT SELL</h2>
+<p class="lead" style="margin-bottom:30px">Seven different accounts, each sold separately.</p>
+<div class="grid" id="accs"></div>
+<h3>NAME CHANGING</h3>
+<div class="card rv"><div class="price" style="margin-top:0">Change name = +100 ⭐️ (≈ 2.50€)</div><p>The name will be changed once by the user for FREE.</p><p>The 100 ⭐️ offer is to have enough gems to change the name again.</p></div>
+<div class="card contact rv"><p>For questions and walk-throughs of any of the accounts shown above, go to:</p><a class="btn main" href="https://t.me/jaypqu" target="_blank" rel="noopener">t.me/jaypqu</a></div>
+</section>
+
+<section id="payments">
+<h2>PAYMENTS &amp; SUPPORT</h2>
+<p class="lead" style="margin-bottom:30px">Simple Payments. Easy Support.</p>
+<div class="grid">
+<div class="card pay rv"><i>₿</i><h3>CRYPTO</h3><p>Crypto payments accepted.</p></div>
+<div class="card pay rv"><i>🅿️</i><h3>PAYPAL</h3><p>PayPal payments accepted.</p></div>
+<div class="card pay rv"><i>⭐️</i><h3>TELEGRAM STARS &amp; NFTS</h3><p>Telegram Stars or NFTs accepted.</p></div>
+<div class="card pay rv"><i>🎁</i><h3>GIFTCARDS</h3><p>Gift cards accepted.</p></div>
+</div>
+<div class="card contact rv"><h3>For any payments &amp; questions, contact:</h3><a class="btn main" href="https://t.me/jaypqu" target="_blank" rel="noopener">@jaypqu</a></div>
+</section>
+</main>
+<footer>Brawl Help is run by @jaypqu. It is not affiliated with or endorsed by Supercell.</footer>
+
+<dialog id="dlg" aria-label="Settings">
+<h3 style="margin:0 0 14px">Settings</h3>
+<label>Snow effect<input type="checkbox" id="snowOn"></label>
+<label>Ambient music<input type="checkbox" id="sound"></label>
+<label>Volume<input type="range" id="vol" min="0" max="100"></label>
+<label>Cursor light<input type="checkbox" id="light"></label>
+<label>Reduce motion<input type="checkbox" id="still"></label>
+<form method="dialog"><button class="btn main" style="width:100%;margin-top:14px;cursor:pointer">Done</button></form>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* Shop data: edit prices and listings here */
+const ranked=[['Legendary 1','150 ⭐️'],['Legendary 2','200 ⭐️'],['Legendary 3','300 ⭐️'],['Masters 1','10€ or 500 ⭐️','If already Legendary 3, price drops to 7.5€ or 400 ⭐️.'],['Masters 2','15€ or 750 ⭐️','If already Masters 1, price drops to 10€ or 500 ⭐️.']];
+const ladder=[['Prestige 3','10€ or 500 ⭐️'],['Prestige 2','100 ⭐️'],['Prestige 1','50 ⭐️'],['10k 🏆','5€ or 350 ⭐️']];
+const skins=['Many unique skins.','Masters 1 rank.'];
+const accounts=[
+['150k 🏆',['Stu, Colette, Rico, Max and Griff all Prestige 3.','Masters 1 rank.','Many more skins.'],'750 ⭐️ (≈ 17.50€)'],
+['Colt & Gus Prestige 3',[],'300 ⭐️ (≈ 4.20€)'],
+['Bea Prestige 3 + Amber Prestige 4',['True Silver skin on both.','Masters 1 rank.'],'500 ⭐️ (≈ 10.50€)'],
+['Colt, Bea, Vince Prestige 3',skins,'400 ⭐️ (≈ 2.50€)',true],
+['Shelly Prestige 3',[],'150 ⭐️ (≈ 3€)'],
+['Colt Prestige 3 + True Gold Skin',[],'200 ⭐️ (≈ 3.20€)'],
+['Nita, Colt, Gus, Bea, Vince all Prestige 3',skins,'500 ⭐️ (≈ 10.50€)']];
+for(const [id,list] of [['#ranked',ranked],['#ladder',ladder]])
+  $(id).innerHTML=list.map(([n,p,x])=>`<div class="offer"><span>${n}</span><b>${p}</b>${x?`<small>${x}</small>`:''}</div>`).join('');
+$('#accs').innerHTML=accounts.map(([t,d,p,soon],i)=>`<article class="card acc rv${soon?' soon':''}"><div class="num">Account ${i+1}</div><h3>${t}</h3><ul>${d.map(x=>`<li>${x}</li>`).join('')}</ul><div class="price">${p}</div><span class="st">${soon?'COMING SOON':'AVAILABLE'}</span></article>`).join('');
+
+/* Settings */
+const set={snow:false,sound:false,vol:40,light:true,still:matchMedia('(prefers-reduced-motion: reduce)').matches};
+try{Object.assign(set,JSON.parse(localStorage.getItem('brawlhelp')))}catch(e){}
+const save=()=>{try{localStorage.setItem('brawlhelp',JSON.stringify(set))}catch(e){}};
+let dirty=true;
+
+/* Ambient music, generated live so there is no audio file to break */
+let ac,gain,bus,timer,step=0;
+const chords=[[220,261.6,329.6],[174.6,220,261.6],[196,261.6,329.6],[196,246.9,293.7]];
+function note(f,at,len,v,type='sine'){
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+len*.3);g.gain.linearRampToValueAtTime(0,at+len);
+  o.connect(g).connect(bus);o.start(at);o.stop(at+len);
+}
+function bar(){
+  const c=chords[step++%4],t=ac.currentTime+.05;
+  c.forEach(f=>{note(f,t,10,.07,'triangle');note(f*1.004,t,10,.05)});
+  note(c[0]/2,t,10,.12);
+  for(let i=0;i<6;i++)note(c[i%3]*(i%2?4:2),t+i*1.3+.4,1.8,.025);
+}
+function level(){if(gain)gain.gain.setTargetAtTime(set.vol/100,ac.currentTime,.2)}
+function play(){
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  if(!ac){
+    ac=new A();gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination);
+    bus=ac.createBiquadFilter();bus.frequency.value=1500;bus.connect(gain);
+    const d=ac.createDelay(1),fb=ac.createGain();d.delayTime.value=.45;fb.gain.value=.35;
+    bus.connect(d);d.connect(fb).connect(d);d.connect(gain);
+  }
+  ac.resume();level();if(!timer){bar();timer=setInterval(bar,8000)}
+}
+function stop(){clearInterval(timer);timer=0;if(ac)ac.suspend()}
+if(set.sound)addEventListener('click',()=>{if(set.sound)play()},{once:true,capture:true});
+
+function apply(){document.documentElement.classList.toggle('calm',set.still);dirty=true}
+for(const k of ['snowOn','sound','light','still']){
+  const key=k==='snowOn'?'snow':k,el=$('#'+k);el.checked=set[key];
+  el.onchange=()=>{set[key]=el.checked;save();apply();if(key==='sound')el.checked?play():stop()};
+}
+$('#vol').value=set.vol;$('#vol').oninput=e=>{set.vol=+e.target.value;level();save()};
+apply();
+const dlg=$('#dlg');$('#gear').onclick=()=>dlg.showModal();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+
+/* Navigation */
+const burger=$('#burger'),links=$('#links');
+const menu=o=>{links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>menu(!links.classList.contains('open'));
+links.onclick=()=>menu(false);
+function spy(){
+  let cur='home';
+  $$('main>section').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='payments';
+  $$('#links a').forEach(a=>a.classList.toggle('on',a.hash==='#'+cur));
+}
+addEventListener('scroll',spy,{passive:true});spy();
+
+/* Reveals and magnetic buttons */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  $$('.rv').forEach(e=>io.observe(e));
+}else $$('.rv').forEach(e=>e.classList.add('in'));
+$$('.btn').forEach(b=>{
+  b.onpointermove=e=>{if(set.still||e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.x-r.width/2)*.12}px,${(e.clientY-r.y-r.height/2)*.25}px)`};
+  b.onpointerleave=()=>b.style.transform='';
+});
+
+/* Living background and snow */
+const bg=$('#bg'),b=bg.getContext('2d'),sc=$('#snow'),s=sc.getContext('2d');
+let W,H,flakes,dust,sy=scrollY,snowA=0,last=0,time=0,mx=innerWidth/2,my=innerHeight/3,lx=mx,ly=my;
+const rnd=Math.random,wrap=(v,m)=>((v%m)+m)%m;
+function sprite(c){const e=document.createElement('canvas');e.width=e.height=128;const x=e.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,c);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,128,128);return e}
+const blue=sprite('rgba(45,80,220,.45)'),vio=sprite('rgba(125,60,220,.42)'),cy=sprite('rgba(30,150,200,.3)'),mist=sprite('rgba(140,160,230,.13)'),flake=sprite('#fff'),spark=sprite('rgba(200,215,255,.9)');
+const fog=Array.from({length:10},(_,i)=>({x:rnd(),y:rnd(),d:.1+i*.05,p:rnd()*7,i}));
+const shards=Array.from({length:9},()=>({x:rnd(),y:rnd(),z:.2+rnd()*.6,p:rnd()*7}));
+const dot=()=>({x:rnd(),y:rnd(),z:.2+rnd()*.8,p:rnd()*7});
+function size(){
+  W=bg.width=sc.width=innerWidth;H=bg.height=sc.height=innerHeight;
+  dust=Array.from({length:Math.min(110,W/11)|0},dot);
+  flakes=Array.from({length:Math.min(190,W/6)|0},dot);dirty=true;
+}
+addEventListener('resize',size);size();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+const put=(c,img,x,y,r)=>c.drawImage(img,x-r,y-r,r*2,r*2);
+
+function scene(){
+  const still=set.still,t=still?0:time,max=document.documentElement.scrollHeight-H,p=max>0?Math.min(1,sy/max):0;
+  const move=still?0:sy,cx=still?0:Math.sin(t*.06)*30+(lx/W-.5)*-30,R=Math.max(W,H);
+  b.globalCompositeOperation='source-over';b.fillStyle='#060812';b.fillRect(0,0,W,H);
+  b.globalCompositeOperation='lighter';
+  b.globalAlpha=1-p*.7;put(b,blue,W*.25,H*.15,R*.6);
+  b.globalAlpha=.2+p*.8;put(b,vio,W*(.9-p*.3),H*(.3+p*.4),R*.55);
+  b.globalAlpha=Math.sin(p*Math.PI);put(b,cy,W*.1,H*.75,R*.45);
+  b.globalAlpha=1;
+  for(const f of fog){
+    const r=R*(.22+f.d*.4),x=wrap(f.x*W+t*(8+f.d*22)*(f.i%2?1:-1)+cx*f.d,W+r*2)-r,y=wrap(f.y*H-move*f.d*.35+Math.sin(t*.12+f.p)*40,H+r*2)-r;
+    put(b,f.i%3?mist:(f.i%2?vio:blue),x,y,r);
+  }
+  b.strokeStyle='rgba(140,165,255,.16)';
+  for(const q of shards){
+    const r=14+q.z*46,x=q.x*W+cx*q.z*2+Math.sin(t*.1+q.p)*25,y=wrap(q.y*H*1.4-move*q.z*.3-t*4*q.z,H+200)-100;
+    b.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3+t*.08*q.z+q.p;b.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}b.closePath();b.stroke();
+  }
+  for(const q of dust){
+    const zoom=1+(still?0:p*q.z*.25),x=W/2+(q.x*W-W/2)*zoom+Math.sin(t*.4+q.p)*12*q.z+cx*q.z,y=wrap(q.y*H-move*q.z*.5-t*9*q.z,H);
+    b.globalAlpha=.35+.45*Math.abs(Math.sin(t*.7+q.p));put(b,spark,x,y,1+q.z*3);
+  }
+  if(set.light&&!still){b.globalAlpha=.45;put(b,vio,lx,ly,260)}
+  b.globalAlpha=1;
+}
+function snow(dt){
+  snowA+=((set.snow?1:0)-snowA)*Math.min(1,dt*3);
+  s.clearRect(0,0,W,H);
+  if(snowA<.01)return;
+  const t=set.still?0:time;
+  for(const q of flakes){
+    const x=wrap(q.x*W+Math.sin(t*.8+q.p)*22*q.z+t*9*q.z,W),y=wrap(q.y*H+t*(22+q.z*65)-(set.still?0:sy*q.z*.15),H+10)-5;
+    s.globalAlpha=snowA*(.25+q.z*.65);put(s,flake,x,y,.8+q.z*q.z*4.5);
+  }
+}
+function frame(ms){
+  const dt=Math.min(.05,(ms-last)/1000)||0;last=ms;time+=dt;
+  const moved=Math.abs(scrollY-sy)>.5;
+  sy+=(scrollY-sy)*Math.min(1,dt*7);lx+=(mx-lx)*.06;ly+=(my-ly)*.06;
+  if(!set.still||moved||dirty){scene();snow(dirty&&set.still?1:dt);dirty=false}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+setTimeout(()=>$('#loader').classList.add('done'),600);
+</script>
+</body>
+</html>
